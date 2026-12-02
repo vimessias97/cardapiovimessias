@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100b16">
+  <meta name="description" content="Pesquise filmes e séries e encontre os reacts disponíveis no Patreon ViMessias.">
+  <title>ViMessias Play · Catálogo</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <a class="wordmark" href="/" aria-label="ViMessias Play, início"><span>VIMESSIAS</span><b>▶</b><small>PLAY</small></a>
+      <p>Resgate conteúdos para a live!</p>
+    </header>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="section-title"><span aria-hidden="true">✦</span><div><p class="eyebrow">CATÁLOGO</p><h1 id="catalog-title">Consulte um título</h1></div></div>
+      <p class="intro">Pesquise um filme ou série para ver as informações e encontrar o react no Patreon.</p>
+      <form id="search-form" class="search" role="search">
+        <label class="visually-hidden" for="query">Nome do filme ou série</label>
+        <span aria-hidden="true">⌕</span>
+        <input id="query" name="q" type="search" minlength="2" maxlength="100" placeholder="Digite o nome de um filme ou série…" autocomplete="off" required>
+        <button type="submit">Buscar</button>
+      </form>
+      <p id="feedback" class="feedback" aria-live="polite">Digite pelo menos 2 letras para pesquisar.</p>
+      <div id="results" class="results" aria-live="polite"></div>
+      <button id="more" class="more" type="button" hidden>Ver mais resultados</button>
+    </section>
+
+    <footer class="footer">
+      <p>Dados de filmes e séries fornecidos pelo TMDB.</p>
+      <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+      <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">Sobre o TMDB ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
