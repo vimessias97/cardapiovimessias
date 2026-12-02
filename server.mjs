@@ -2961,7 +2961,12 @@ await saveTwitchOAuthState(state, {
 
 if (persistenceMode === 'supabase') {
   try { await supabaseRest('/app_state?select=state_key&limit=1'); }
-  catch (error) { throw new Error(`Supabase não está pronto. Confira a migração SQL, SUPABASE_URL e SUPABASE_SECRET_KEY. Detalhe: ${error.message}`); }
+  catch (error) {
+    const causeCode = error?.cause?.code ? ` (${error.cause.code})` : '';
+    let host = 'URL inválida';
+    try { host = new URL(supabaseUrl).host; } catch {}
+    throw new Error(`Supabase não está pronto. Conexão com ${host} falhou${causeCode}. Resposta: ${error.message}. Confira a disponibilidade do projeto Supabase e a conectividade do Render.`);
+  }
 } else {
   console.warn('Persistência local ativa. Em produção, configure DATA_STORE=supabase para manter os dados após reinícios e deploys.');
 }
