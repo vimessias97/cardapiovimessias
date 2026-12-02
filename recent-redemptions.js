@@ -15,7 +15,7 @@ function formatRedemptionDate(value) {
 function recentRedemptionMarkup(item,index,showAll = false) {
   const displayName = item.requester?.displayName || item.requester?.login || 'Usuário Twitch';
   const person = window.CardapioClubVime?.name(displayName,item.requester?.clubVime,item.requester?.clubVimeExpiresAt) || redemptionSafe(displayName);
-  const requester = item.requester?.id ? `<button type="button" class="recent-redemption-requester-link" data-member-id="${redemptionSafe(item.requester.id)}">${person}</button>` : `<span class="recent-redemption-requester">${person}</span>`;
+  const requester = `<span class="recent-redemption-requester">${person}</span>`;
   const extraClass = !showAll && index >= 3 ? ' recent-redemption-extra hidden' : '';
   return `<article class="recent-redemption-item${extraClass}">${item.posterUrl ? `<button type="button" class="recent-redemption-poster-button" data-recent-title-index="${index}" aria-label="Ver informações e trailer de ${redemptionSafe(item.title)}"><img class="recent-redemption-poster" src="${redemptionSafe(item.posterUrl)}" alt="Pôster de ${redemptionSafe(item.title)}" loading="lazy"></button>` : '<span class="recent-redemption-poster recent-redemption-no-poster" aria-hidden="true">✦</span>'}<div class="recent-redemption-copy"><strong>${redemptionSafe(item.title)}</strong><small>${redemptionSafe(item.mediaType === 'tv' ? 'Série' : item.mediaType === 'other' ? 'Outro' : 'Filme')} · ${redemptionSafe(item.durationLabel || 'Duração não informada')}</small><span class="recent-redemption-requester">Resgatado por ${requester}</span><span class="recent-redemption-date-status">${redemptionSafe(formatRedemptionDate(item.scheduledAt))}</span></div></article>`;
 }
@@ -28,8 +28,6 @@ function bindRecentRedemptionClicks(container) {
       if (item) window.CardapioCalculator?.openRecentTitle(item);
       return;
     }
-    const button = event.target.closest('.recent-redemption-requester-link[data-member-id]');
-    if (button) window.CardapioCommunityProfiles?.open(button.dataset.memberId);
   });
 }
 

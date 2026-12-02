@@ -6,7 +6,6 @@ const sidebarUserAvatar = document.querySelector('#sidebarUserAvatar');
 const sidebarUserName = document.querySelector('#sidebarUserName');
 const sidebarProfileAdminLink = document.querySelector('#sidebarProfileAdminLink');
 const sidebarUserLogout = document.querySelector('#sidebarUserLogout');
-const gamesAccessNote = document.querySelector('#gamesAccessNote');
 const twitchLoginDialog = document.querySelector('#twitchLoginDialog');
 const twitchLoginDialogMessage = document.querySelector('#twitchLoginDialogMessage');
 const twitchLoginDialogAction = document.querySelector('#twitchLoginDialogAction');
@@ -73,9 +72,6 @@ function updateTwitchUi(profile) {
   sidebarLoginArea.classList.toggle('hidden', authenticated);
   sidebarUserProfile.classList.toggle('hidden', !authenticated);
   sidebarProfileAdminLink?.classList.toggle('hidden', profile?.role !== 'admin');
-  if (gamesAccessNote) gamesAccessNote.textContent = authenticated
-    ? 'Escolha um desafio e divirta-se.'
-    : 'Entre com a Twitch para jogar os desafios.';
   if (authenticated) {
     const name = profile.displayName || profile.login;
     sidebarUserName.innerHTML = window.CardapioClubVime?.name(name,profile.isClubVime,profile.clubVimeExpiresAt) || name;

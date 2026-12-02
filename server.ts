@@ -2145,6 +2145,14 @@ await saveTwitchOAuthState(state, {
       return privateJson(res,200,inventory);
     } catch (error) { return privateJson(res,409,{error:error.message || 'Não foi possível trocar o banner.'}); }
   }
+  if (req.method === 'GET' && url.pathname === '/api/account/club-vime') {
+    const profile = await getAuthenticatedProfile(req,res);
+    if (!profile) return privateJson(res,401,{error:'Entre com a Twitch para consultar o Clube Vime.'});
+    const store = await readVicoinsStore();
+    const clubVimeOrder = store.bannerOrders.filter(order => order.requester?.id === profile.id && order.orderType === 'club-vime').sort((a,b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))[0] || null;
+    const membership = getClubVimeMembership(store,profile.id);
+    return privateJson(res,200,{clubVime:{active:hasClubVime(store,profile.id),expiresAt:membership?.expiresAt || null,pending:clubVimeOrder?.status === 'pending'}});
+  }
   if (req.method === 'GET' && url.pathname === '/api/account/profile-banner-orders') {
     const profile = await getAuthenticatedProfile(req,res);
     if (!profile) return privateJson(res,401,{error:'Entre com a Twitch para consultar seus pedidos de banner.'});

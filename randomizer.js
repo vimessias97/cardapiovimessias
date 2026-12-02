@@ -4,19 +4,13 @@ const randomizeButton = document.querySelector('#randomizeButton');
 const randomFeedback = document.querySelector('#randomizerFeedback');
 const randomResult = document.querySelector('#randomResult');
 const suggestionsPage = document.querySelector('#sugestoes');
-const gamesPage = document.querySelector('#jogos');
-const forumPage = document.querySelector('#forum');
 const promotionsPage = document.querySelector('#promocoes');
 const shopPage = document.querySelector('#lojinha');
-const calendarPage = document.querySelector('#calendario');
 const profileFavoritesPage = document.querySelector('#favoritos');
 const profileRedemptionsPage = document.querySelector('#resgatados');
 const adminPage = document.querySelector('#admin');
-const communityProfilePage = document.querySelector('#perfil');
-const communityListsPage = document.querySelector('#listas');
 const communityRankingPage = document.querySelector('#ranking');
 const communityRatedPage = document.querySelector('#avaliacoes');
-const allMembersPage = document.querySelector('#novos-membros');
 const allRecentRedemptionsPage = document.querySelector('#resgates-recentes');
 const randomTypeButtons = [...document.querySelectorAll('.random-type')];
 const genreOptions = document.querySelector('#genreOptions');
@@ -25,6 +19,7 @@ const randomApiBases = location.protocol === 'file:' ? ['http://localhost:3002',
 let selectedType = 'movie';
 let selectedGenre = 'all';
 let genreRequestId = 0;
+let genresLoaded = false;
 
 function randomSafe(value = '') {
   return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -48,27 +43,21 @@ async function fetchRandomApi(path) {
 }
 
 function showPage(view, link = null, updateHistory = true, profileId = '', listId = '', rankingCategory = '') {
-  if (!['home','sorteador','sugestoes','jogos','forum','promocoes','lojinha','calendario','listas','favoritos','resgatados','admin','perfil','ranking','avaliacoes','members-all','redemptions-all'].includes(view)) return;
+  if (!['home','sorteador','sugestoes','promocoes','lojinha','favoritos','resgatados','admin','ranking','avaliacoes','redemptions-all'].includes(view)) return;
   homePage.classList.toggle('hidden', view !== 'home');
   randomPage.classList.toggle('hidden', view !== 'sorteador');
   suggestionsPage.classList.toggle('hidden', view !== 'sugestoes');
-  gamesPage.classList.toggle('hidden', view !== 'jogos');
-  forumPage.classList.toggle('hidden', view !== 'forum');
   promotionsPage.classList.toggle('hidden', view !== 'promocoes');
   shopPage.classList.toggle('hidden', view !== 'lojinha');
-  calendarPage.classList.toggle('hidden', view !== 'calendario');
   profileFavoritesPage.classList.toggle('hidden', view !== 'favoritos');
   profileRedemptionsPage.classList.toggle('hidden', view !== 'resgatados');
   adminPage.classList.toggle('hidden', view !== 'admin');
-  communityProfilePage.classList.toggle('hidden', view !== 'perfil');
-  communityListsPage.classList.toggle('hidden', view !== 'listas');
   communityRankingPage.classList.toggle('hidden', view !== 'ranking');
   communityRatedPage?.classList.toggle('hidden', view !== 'avaliacoes');
-  allMembersPage?.classList.toggle('hidden',view !== 'members-all');
   allRecentRedemptionsPage?.classList.toggle('hidden',view !== 'redemptions-all');
   pageButtons.forEach(item => item.classList.toggle('selected', item === link || (!link && item.dataset.page === view)));
   if (updateHistory) {
-    const target = view === 'home' ? 'inicio' : view === 'perfil' ? `perfil/${encodeURIComponent(profileId || window.CardapioCommunityProfiles?.getCurrentId?.() || '')}` : view === 'listas' && listId ? `listas/${encodeURIComponent(listId)}` : view === 'ranking' ? `ranking/${encodeURIComponent(rankingCategory || 'vicoins')}` : view === 'members-all' ? 'novos-membros' : view === 'redemptions-all' ? 'resgates-recentes' : view;
+    const target = view === 'home' ? 'inicio' : view === 'ranking' ? `ranking/${encodeURIComponent(rankingCategory || 'vicoins')}` : view === 'redemptions-all' ? 'resgates-recentes' : view;
     history.replaceState(null, '', `#${target}`);
   }
   if (view === 'sugestoes') window.CardapioFavorites?.refresh();
@@ -77,13 +66,10 @@ function showPage(view, link = null, updateHistory = true, profileId = '', listI
   if (view === 'admin') window.CardapioAdminRedemptions?.load();
   if (view === 'admin') window.CardapioAdminVicoins?.load();
   if (view === 'admin') window.CardapioAdminGameKeys?.load();
-  if (view === 'admin') window.CardapioAdminShopBanners?.load();
   if (view === 'lojinha') window.CardapioVicoinsShop?.load();
-  if (view === 'forum') window.CardapioForum?.load();
-  if (view === 'listas') listId ? window.CardapioLists?.open(listId) : window.CardapioLists?.load();
+  if (view === 'sorteador' && !genresLoaded) { genresLoaded = true; loadGenres(); }
   if (view === 'ranking') window.CardapioCommunityRankings?.show(rankingCategory || 'vicoins');
   if (view === 'avaliacoes') window.CardapioRatings?.showAll();
-  if (view === 'members-all') window.CardapioCommunityProfiles?.loadAllMembers();
   if (view === 'redemptions-all') window.CardapioRecentRedemptions?.loadAll();
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -91,7 +77,7 @@ window.CardapioNavigation = {showPage};
 
 pageButtons.forEach(link => link.addEventListener('click', event => {
   const view = link.dataset.page;
-  if (!['home','sorteador','sugestoes','jogos','forum','promocoes','lojinha','calendario','listas','favoritos','resgatados','admin','perfil'].includes(view)) return;
+  if (!['home','sorteador','sugestoes','promocoes','lojinha','favoritos','resgatados','admin'].includes(view)) return;
   event.preventDefault();
   if (['favoritos','resgatados'].includes(view) && !window.CardapioAuth?.requireLogin()) return;
   if (view === 'admin' && !window.CardapioAuth?.isAdmin()) {
@@ -102,9 +88,7 @@ pageButtons.forEach(link => link.addEventListener('click', event => {
 }));
 
 document.addEventListener('click',event => {
-  if (event.target.closest('[data-all-members]')) { event.preventDefault(); showPage('members-all'); return; }
   if (event.target.closest('[data-all-recent-redemptions]')) { event.preventDefault(); showPage('redemptions-all'); return; }
-  if (event.target.closest('[data-community-back]')) { showPage('home'); return; }
   if (event.target.closest('[data-all-ratings]')) {
     event.preventDefault();
     showPage('avaliacoes');
@@ -192,53 +176,20 @@ function renderRandomTitle(item) {
   window.CardapioCalculator?.bindRedemptionForm(randomResult,item);
 }
 
-loadGenres();
-
-if (location.hash === '#sorteador') {
-  homePage.classList.add('hidden');
-  randomPage.classList.remove('hidden');
-  pageButtons.forEach(item => item.classList.toggle('selected', item.dataset.page === 'sorteador'));
-} else if (location.hash === '#sugestoes') {
-  homePage.classList.add('hidden');
-  suggestionsPage.classList.remove('hidden');
-  pageButtons.forEach(item => item.classList.toggle('selected', item.dataset.page === 'sugestoes'));
-} else if (location.hash === '#jogos') {
-  homePage.classList.add('hidden');
-  gamesPage.classList.remove('hidden');
-  pageButtons.forEach(item => item.classList.toggle('selected', item.dataset.page === 'jogos'));
-} else if (location.hash === '#forum') {
-  showPage('forum',null,false);
-} else if (location.hash === '#lojinha') {
-  showPage('lojinha',null,false);
-} else if (location.hash === '#calendario') {
-  showPage('calendario',null,false);
-} else if (location.hash === '#listas') {
-  showPage('listas',null,false);
-} else if (location.hash.startsWith('#ranking/')) {
+const initialHash = location.hash.slice(1);
+if (initialHash.startsWith('ranking/')) {
   let category = '';
-  try { category = decodeURIComponent(location.hash.slice('#ranking/'.length)); } catch {}
+  try { category = decodeURIComponent(initialHash.slice('ranking/'.length)); } catch {}
   showPage('ranking',null,false,'','',category);
-} else if (location.hash === '#avaliacoes') {
+} else if (initialHash === 'avaliacoes') {
   showPage('avaliacoes',null,false);
-} else if (location.hash === '#novos-membros') {
-  showPage('members-all',null,false);
-} else if (location.hash === '#resgates-recentes') {
+} else if (initialHash === 'resgates-recentes') {
   showPage('redemptions-all',null,false);
-} else if (location.hash.startsWith('#listas/')) {
-  let listId = '';
-  try { listId = decodeURIComponent(location.hash.slice('#listas/'.length)); } catch {}
-  if (listId) showPage('listas',null,false,'',listId);
-} else if (location.hash === '#favoritos') {
+} else if (['favoritos','resgatados','admin','lojinha','promocoes','sugestoes','sorteador'].includes(initialHash)) {
+  showPage(initialHash,null,false);
+} else if (['calendario','listas','jogos','forum'].includes(initialHash) || initialHash.startsWith('listas/') || initialHash.startsWith('perfil/')) {
+  history.replaceState(null,'',`${location.pathname}${location.search}#inicio`);
+  showPage('home',null,false);
+} else if (initialHash === 'favoritos') {
   showPage('favoritos',null,false);
-} else if (location.hash === '#resgatados') {
-  showPage('resgatados',null,false);
-} else if (location.hash === '#admin') {
-  showPage('admin',null,false);
-} else if (location.hash.startsWith('#perfil/')) {
-  let profileId = '';
-  try { profileId = decodeURIComponent(location.hash.slice('#perfil/'.length)); } catch {}
-  if (profileId) {
-    showPage('perfil',null,false,profileId);
-    window.CardapioCommunityProfiles?.open(profileId,{updateHistory:false});
-  }
 }

@@ -13,23 +13,18 @@
   <link rel="stylesheet" href="calculator.css">
   <link rel="stylesheet" href="suggestions.css">
   <link rel="stylesheet" href="randomizer.css">
-  <link rel="stylesheet" href="calendar.css">
   <link rel="stylesheet" href="favorites.css">
-  <link rel="stylesheet" href="games.css">
+  <link rel="stylesheet" href="user-profile.css">
   <link rel="stylesheet" href="promotions.css">
   <link rel="stylesheet" href="shop.css">
   <link rel="stylesheet" href="club-vime.css">
   <link rel="stylesheet" href="ratings.css">
   <link rel="stylesheet" href="recent-redemptions.css">
-  <link rel="stylesheet" href="react-week.css">
-  <link rel="stylesheet" href="community-members.css">
-  <link rel="stylesheet" href="community-lists.css">
+  <link rel="stylesheet" href="community-rankings.css">
   <link rel="stylesheet" href="readability.css">
   <link rel="stylesheet" href="twitch-auth.css">
-  <link rel="stylesheet" href="user-profile.css">
   <link rel="stylesheet" href="redemption-flow.css">
   <link rel="stylesheet" href="brand.css">
-  <link rel="stylesheet" href="forum.css">
 </head>
 <body class="catalog-home">
   <div class="app-shell">
@@ -40,14 +35,11 @@
         <a href="#promocoes" data-page="promocoes"><span>％</span>Promoções</a>
         <a href="#sorteador" data-page="sorteador"><span>⚄</span>Sorteador</a>
         <a href="#sugestoes" data-page="sugestoes"><span>♡</span>Favoritos</a>
-        <a href="#calendario" data-page="calendario"><span>▦</span>Calendário</a>
-        <a href="#listas" data-page="listas"><span>☷</span>Listas</a>
       </nav>
       <div class="sidebar-account-slot">
         <div class="sidebar-login-area" id="sidebarLoginArea"><a class="twitch-login" id="twitchLogin" href="/auth/twitch/start"><span class="twitch-mark" aria-hidden="true">◉</span><span>Entrar com Twitch</span></a><span class="twitch-auth-feedback" id="twitchAuthFeedback" aria-live="polite"></span></div>
         <section class="sidebar-user-profile hidden" id="sidebarUserProfile" aria-label="Perfil da Twitch">
-          <div class="sidebar-user-heading"><img id="sidebarUserAvatar" alt=""><span><button class="sidebar-user-open-profile" id="sidebarUserOpenProfile" type="button" aria-label="Abrir meu perfil"><strong id="sidebarUserName"></strong><span aria-hidden="true">↗</span></button><button type="button" class="sidebar-notifications-button" id="sidebarNotificationsButton" aria-label="Notificações" aria-expanded="false" aria-controls="sidebarSocialPanel"><span aria-hidden="true">🔔</span><b id="sidebarNotificationsCount" class="hidden">0</b></button></span></div>
-          <section id="sidebarSocialPanel" class="sidebar-social-panel hidden" aria-label="Notificações e amizades"><div class="sidebar-social-panel-heading"><strong>Notificações</strong><button type="button" id="sidebarSocialClose" aria-label="Fechar notificações">×</button></div><ol id="sidebarNotificationsList" class="sidebar-notifications-list" aria-live="polite"><li>Carregando…</li></ol><div class="sidebar-social-panel-heading sidebar-friends-heading"><strong>Amizades</strong></div><ul id="sidebarFriendsList" class="sidebar-friends-list"><li>Carregando…</li></ul></section>
+          <div class="sidebar-user-heading"><img id="sidebarUserAvatar" alt=""><span class="sidebar-user-open-profile"><strong id="sidebarUserName"></strong></span></div>
           <a class="vicoins-balance sidebar-vicoins" id="sidebarVicoinsLink" href="#lojinha" data-page="lojinha" title="Vicoins" aria-label="Vicoins: 0. Abrir lojinha"><img src="assets/vicoins-coin-optimized.png" alt=""><span id="sidebarVicoinsCount">0</span></a>
           <a class="sidebar-profile-admin hidden" id="sidebarProfileAdminLink" href="#admin" data-page="admin"><span aria-hidden="true">⚙</span>Painel administrativo</a>
           <button class="sidebar-user-logout" id="sidebarUserLogout" type="button">Sair da conta</button>
@@ -55,8 +47,6 @@
       </div>
       <nav class="side-nav side-nav-secondary" aria-label="Mais páginas">
         <a href="#lojinha" data-page="lojinha"><span>◉</span>Lojinha</a>
-        <a href="#forum" data-page="forum"><span>☷</span>Fórum</a>
-        <a href="#jogos" data-page="jogos"><span>▣</span>Jogos</a>
       </nav>
     </aside>
 
@@ -99,15 +89,11 @@
             <button class="search-more-button hidden" id="searchMoreButton" type="button">Ver mais</button>
             <article class="selected-title hidden" id="selectedTitle"></article>
           </section>
-          <section class="club-vime-home-card" aria-labelledby="clubVimeHomeHeading"><div class="club-vime-home-crown" aria-hidden="true">👑</div><div><span class="eyebrow muted">UM CLUBE PARA QUEM APOIA</span><h2 id="clubVimeHomeHeading">CLUBE VIME</h2><p>Banner de perfil, 500 Vicoins e seu nome em dourado com coroa. Apoie por R$ 10.</p></div><a href="#lojinha" data-page="lojinha">Conhecer o clube <span aria-hidden="true">→</span></a></section>
+          <section class="club-vime-home-card" aria-labelledby="clubVimeHomeHeading"><div class="club-vime-home-crown" aria-hidden="true">👑</div><div><span class="eyebrow muted">UM CLUBE PARA QUEM APOIA</span><h2 id="clubVimeHomeHeading">CLUBE VIME</h2><p>Ganhe 500 Vicoins e use nome dourado com coroa por 30 dias. Apoie por R$ 10.</p></div><a href="#lojinha" data-page="lojinha">Conhecer o clube <span aria-hidden="true">→</span></a></section>
           <section class="home-promo-teaser" id="homePromoTeaser" aria-labelledby="homePromoHeading">
             <div class="home-promo-mark" aria-hidden="true">％</div>
             <div class="home-promo-copy"><span class="home-promo-kicker">PROMOÇÕES POR COLEÇÃO</span><h2 id="homePromoHeading">Coleções completas com <em id="homePromoDiscount">desconto</em></h2><p id="homePromoNames">Confira as coleções disponíveis na página de promoções.</p></div>
             <a class="home-promo-link" href="#promocoes" data-page="promocoes">Ver promoções <span aria-hidden="true">→</span></a>
-          </section>
-          <section class="home-lists-teaser" id="homeListsTeaser" aria-labelledby="homeListsHeading">
-            <div class="home-lists-teaser-heading"><div><span class="eyebrow muted">ESTANTE DA COMUNIDADE</span><h2 id="homeListsHeading">Listas criadas</h2></div><a href="#listas" data-page="listas">Conferir mais <span aria-hidden="true">→</span></a></div>
-            <div class="home-lists-teaser-grid" id="homeListsTeaserGrid" aria-live="polite"></div>
           </section>
           <section class="suggestions-section" aria-labelledby="suggestionsHeading">
             <div class="suggestions-heading"><div><div class="eyebrow muted">SUGESTÕES · ÚLTIMOS LANÇAMENTOS</div><h2 id="suggestionsHeading">Tendências</h2></div><div class="trending-controls" role="group" aria-label="Período das tendências"><button type="button" class="trending-period active" data-period="day" aria-pressed="true">Hoje</button><button type="button" class="trending-period" data-period="week" aria-pressed="false">Nesta semana</button></div></div>
@@ -117,8 +103,6 @@
           </section>
         </div>
         <aside class="right-rail">
-          <section class="rail-card community-members-card" aria-labelledby="communityMembersHeading"><div class="rail-heading"><span class="rail-icon">✦</span><h2 id="communityMembersHeading">Novos no Vimessias Play</h2></div><p class="community-members-intro">Conheça quem chegou à comunidade.</p><div class="community-members-list" id="communityMembersList" aria-live="polite"><p class="rail-empty">Carregando membros…</p></div><a href="#novos-membros" data-all-members class="rail-more-button">Ver todos os membros</a></section>
-          <section class="rail-card react-week-card" aria-labelledby="reactWeekHeading"><div class="react-week-titlebar"><span class="react-week-title-icon" aria-hidden="true">▦</span><h2 id="reactWeekHeading">Cronograma da live</h2></div><div class="react-week-list" id="reactWeekList" aria-live="polite"><p class="rail-empty">Carregando agenda…</p></div></section>
           <section class="rail-card recent-redemptions-card" aria-labelledby="recentRedemptionsHeading"><div class="rail-heading"><span class="rail-icon">★</span><h2 id="recentRedemptionsHeading">Últimos resgates</h2></div><div class="recent-redemptions-list" id="recentRedemptionsList" aria-live="polite"><p class="rail-empty">Carregando resgates…</p></div><a href="#resgates-recentes" data-all-recent-redemptions class="rail-more-button">Ver todos os resgates</a></section>
           <section class="rail-card top-rated-card" aria-labelledby="topRatedHeading"><div class="rail-heading"><span class="rail-icon">★</span><h2 id="topRatedHeading">Mais bem avaliados</h2></div><p>Notas da comunidade para títulos com react no Patreon.</p><div class="top-rated-feedback" id="topRatedFeedback" aria-live="polite">Carregando avaliações…</div><ol class="top-rated-list" id="topRatedList"></ol><a href="#avaliacoes" data-all-ratings class="rail-more-button">Ver todos os títulos avaliados</a></section>
           <section class="rail-card community-rankings-panel" aria-labelledby="communityRankingsHeading"><div class="rail-heading community-rankings-panel-heading"><span class="rail-icon">✦</span><h2 id="communityRankingsHeading">Comunidade</h2></div>
@@ -131,7 +115,6 @@
       </main>
       <main class="community-ranking-page hidden" id="ranking" aria-labelledby="communityFullRankingHeading"><header class="community-ranking-page-heading"><span class="eyebrow muted">DESTAQUES DA COMUNIDADE</span><h1 id="communityFullRankingHeading">Ranking</h1><p id="communityFullRankingDescription">Confira a classificação completa da comunidade.</p><button type="button" class="community-ranking-back" data-ranking-back>← Voltar ao início</button></header><section class="community-ranking-full-panel"><ol class="community-ranking-list community-ranking-full-list" id="communityFullRankingList" aria-live="polite"><li class="community-ranking-empty">Carregando ranking…</li></ol></section></main>
       <main class="community-ranking-page community-rated-page hidden" id="avaliacoes" aria-labelledby="communityRatedHeading"><header class="community-ranking-page-heading"><span class="eyebrow muted">NOTAS DA COMUNIDADE</span><h1 id="communityRatedHeading">Todos os títulos avaliados</h1><p>Filmes e séries com react no Patreon, ordenados pela melhor média.</p><button type="button" class="community-ranking-back" data-rated-back>← Voltar ao início</button></header><section class="community-ranking-full-panel"><p class="top-rated-feedback" id="allRatingsFeedback" aria-live="polite">Carregando avaliações…</p><ol class="top-rated-list all-rated-list" id="allRatedList"></ol></section></main>
-      <main class="community-ranking-page hidden" id="novos-membros" aria-labelledby="allMembersHeading"><header class="community-ranking-page-heading"><span class="eyebrow muted">COMUNIDADE</span><h1 id="allMembersHeading">Novos no Vimessias Play</h1><p>Perfis que fazem parte da comunidade.</p><button type="button" class="community-ranking-back" data-community-back>← Voltar ao início</button></header><section class="community-ranking-full-panel"><div class="all-community-members-list" id="allCommunityMembersList" aria-live="polite"></div></section></main>
       <main class="community-ranking-page hidden" id="resgates-recentes" aria-labelledby="allRecentRedemptionsHeading"><header class="community-ranking-page-heading"><span class="eyebrow muted">COMUNIDADE</span><h1 id="allRecentRedemptionsHeading">Todos os resgates</h1><p>Histórico público de conteúdos aprovados.</p><button type="button" class="community-ranking-back" data-community-back>← Voltar ao início</button></header><section class="community-ranking-full-panel"><div class="recent-redemptions-list all-recent-redemptions-list" id="allRecentRedemptionsList" aria-live="polite"></div></section></main>
       <main class="randomizer-page hidden" id="sorteador" aria-labelledby="randomizerHeading">
         <div class="randomizer-intro"><span class="eyebrow muted">DESCUBRA ALGO NOVO</span><h1 id="randomizerHeading">Sorteador <em>de títulos</em></h1><p>Escolha o formato e deixe o Vimessias Play encontrar uma sugestão para você.</p></div>
@@ -143,62 +126,10 @@
           <article class="random-result hidden" id="randomResult" aria-live="polite"></article>
         </section>
       </main>
-      <main class="calendar-page hidden" id="calendario" aria-labelledby="calendarHeading">
-        <header class="calendar-page-heading">
-          <div><span class="eyebrow muted">DATAS DE ESTREIA NO BRASIL</span><h1 id="calendarHeading">Calendário <em>de filmes</em></h1><p>Explore os lançamentos de cinema previstos para cada mês.</p></div>
-          <div class="calendar-controls" aria-label="Navegar entre meses"><button type="button" id="calendarPrevious" aria-label="Mês anterior">←</button><button type="button" id="calendarToday">Este mês</button><button type="button" id="calendarNext" aria-label="Próximo mês">→</button></div>
-        </header>
-        <section class="calendar-panel" aria-label="Calendário de estreias">
-          <div class="calendar-month-heading"><h2 id="calendarMonthLabel" aria-live="polite"></h2><span>ESTREIAS DE CINEMA · BRASIL</span></div>
-          <p class="calendar-feedback" id="calendarFeedback" aria-live="polite">Escolha um mês para consultar as estreias.</p>
-          <div class="calendar-weekdays" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
-          <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="Dias do mês"></div>
-          <p class="calendar-attribution">As datas e os pôsteres são fornecidos pelo TMDB e podem mudar. <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">Consultar no TMDB ↗</a></p>
-        </section>
-        <section class="calendar-day-panel" aria-labelledby="calendarDayHeading"><div class="calendar-day-heading"><span class="eyebrow muted">PROGRAMAÇÃO DO DIA</span><h2 id="calendarDayHeading">Selecione uma data</h2></div><div class="calendar-day-list" id="calendarDayList" aria-live="polite"></div></section>
-      </main>
       <main class="suggestions-page hidden" id="sugestoes" aria-labelledby="communitySuggestionsHeading">
         <div class="suggestions-page-intro"><span class="eyebrow muted">ESCOLHAS DA COMUNIDADE</span><h1 id="communitySuggestionsHeading">Favoritos</h1><p>Os títulos favoritos, organizados pelos corações recebidos. Toda sexta-feira, o filme que tiver mais corações será exibido gratuitamente na live.</p></div>
         <div class="community-favorites-feedback" id="communityFavoritesFeedback" aria-live="polite">Carregando favoritos…</div>
         <div class="community-favorites-grid" id="communityFavoritesGrid"></div>
-      </main>
-      <main class="games-page hidden" id="jogos" aria-labelledby="gamesHeading">
-        <div class="games-page-intro"><span class="eyebrow muted">DIVERSÃO DE CINEMA</span><h1 id="gamesHeading">Jogos</h1><p id="gamesAccessNote">Entre com a Twitch para jogar os desafios.</p></div>
-        <div class="games-grid">
-          <button class="game-card-button" type="button" data-emoji-game="movies" aria-haspopup="dialog" aria-controls="emojiGameDialog">
-            <span class="game-card-art" aria-hidden="true"><span>🎬</span><span>❓</span></span>
-            <span class="game-card-title">Adivinhe por emojis (filmes)</span>
-            <span class="game-card-description">Descubra o filme usando as pistas em emoji.</span>
-            <span class="game-card-cta">Jogar agora <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="game-card-button" type="button" data-emoji-game="series" aria-haspopup="dialog" aria-controls="emojiGameDialog">
-            <span class="game-card-art" aria-hidden="true"><span>📺</span><span>❓</span></span>
-            <span class="game-card-title">Adivinhe por emojis (séries)</span>
-            <span class="game-card-description">Descubra a série usando as pistas em emoji.</span>
-            <span class="game-card-cta">Jogar agora <span aria-hidden="true">→</span></span>
-          </button>
-          <button class="game-card-button troove-game-card" id="trooveGameOpen" type="button" aria-haspopup="dialog" aria-controls="trooveGameDialog">
-            <span class="game-card-art" aria-hidden="true"><span>🖼️</span><span>🔎</span></span>
-            <span class="game-card-title">10 filmes para encontrar</span>
-            <span class="game-card-description">Encontre os filmes escondidos na imagem do Mr Troove.</span>
-            <span class="game-card-cta">Jogar agora <span aria-hidden="true">→</span></span>
-          </button>
-        </div>
-      </main>
-      <main class="forum-page hidden" id="forum" aria-labelledby="forumHeading">
-        <header class="forum-intro"><span class="eyebrow muted">COMUNIDADE VIMESSIAS PLAY</span><h1 id="forumHeading">Fórum</h1><p>Converse sobre filmes, séries, animes e os reacts da comunidade.</p></header>
-        <section class="forum-login-notice hidden" id="forumLoginNotice"><span aria-hidden="true">◉</span><div><strong>Participe da conversa</strong><p>Entre com sua conta Twitch para criar tópicos, comentar e compartilhar imagens ou GIFs.</p></div><a href="/auth/twitch/start">Entrar com Twitch</a></section>
-        <form class="forum-composer hidden" id="forumTopicForm">
-          <div class="forum-composer-heading"><div><span class="eyebrow muted">NOVO TÓPICO</span><h2>O que você quer conversar?</h2></div><span class="forum-composer-user" id="forumComposerUser"></span></div>
-          <label>Título<input type="text" name="title" minlength="3" maxlength="120" placeholder="Escreva um título para a discussão" required></label>
-          <label>Categoria<select name="category"><option value="geral">Geral</option><option value="filmes">Filmes</option><option value="series">Séries</option><option value="animes">Animes</option><option value="jogos">Jogos</option><option value="outros">Outros</option></select></label>
-          <label>Mensagem<textarea name="content" minlength="3" maxlength="6000" rows="4" placeholder="Comece a conversa…" required></textarea></label>
-          <div class="forum-composer-actions"><label class="forum-attach-label">▧ Adicionar imagem ou GIF<input class="forum-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label><small class="forum-attachment-name"></small><button type="submit">Publicar tópico</button></div>
-          <div class="forum-attachment-preview" aria-live="polite"></div><p class="forum-form-feedback" aria-live="polite"></p>
-        </form>
-        <div class="forum-toolbar"><div class="forum-category-filters" role="group" aria-label="Filtrar tópicos"><button type="button" class="active" data-forum-category="todos">Todos</button><button type="button" data-forum-category="geral">Geral</button><button type="button" data-forum-category="filmes">Filmes</button><button type="button" data-forum-category="series">Séries</button><button type="button" data-forum-category="animes">Animes</button><button type="button" data-forum-category="jogos">Jogos</button><button type="button" data-forum-category="outros">Outros</button></div><span id="forumTopicCount"></span></div>
-        <p class="forum-page-feedback" id="forumPageFeedback" aria-live="polite">Carregando discussões…</p>
-        <div class="forum-topic-list" id="forumTopicList" aria-live="polite"></div>
       </main>
       <main class="promotions-page hidden" id="promocoes" aria-labelledby="promotionsHeading">
         <div class="promotions-intro"><span class="eyebrow muted">PACOTES ESPECIAIS</span><h1 id="promotionsHeading">Promoções</h1><p>Descontos para quem escolhe uma coleção completa.</p></div>
@@ -208,9 +139,8 @@
         <header class="shop-intro"><span class="eyebrow muted">RECOMPENSAS DA COMUNIDADE</span><h1 id="shopHeading">Lojinha</h1><p>Troque seus Vicoins por recompensas especiais do Vimessias Play.</p></header>
         <div class="shop-wallet-row"><section class="shop-wallet" aria-label="Seu saldo de Vicoins"><img src="assets/vicoins-coin-optimized.png" alt="Moeda Vicoins"><div><span>SEU SALDO</span><strong id="shopVicoinsCount">0</strong><small>Vicoins</small></div></section><section class="shop-daily-claim" aria-label="Bônus diário de login"><span class="shop-daily-kicker">BÔNUS DE LOGIN</span><strong id="dailyClaimAmount">+20 Vicoins</strong><p id="dailyVicoinsTimer" aria-live="polite">Entre com a Twitch para liberar</p><button type="button" id="claimDailyVicoins">Resgatar</button></section><section class="shop-vicoins-guide" aria-labelledby="shopVicoinsGuideHeading"><h2 id="shopVicoinsGuideHeading">Como ganhar Vicoins</h2><table><thead><tr><th>Ação</th><th>Ganho</th></tr></thead><tbody><tr><td>Favoritar um título <small>(uma vez por título)</small></td><td>+1</td></tr><tr><td>Avaliar um título <small>(uma vez por título)</small></td><td>+1</td></tr><tr><td>A cada R$ 5 em resgates pagos e aprovados</td><td>+20</td></tr></tbody></table></section></div>
         <p class="shop-feedback" id="shopFeedback" aria-live="polite">Entre com a Twitch para consultar seu saldo e resgatar uma oferta.</p>
-        <section class="club-vime-shop-card" aria-labelledby="clubVimeShopHeading"><div class="club-vime-shop-copy"><span class="eyebrow muted">APOIE O VIMESSIAS PLAY</span><h2 id="clubVimeShopHeading">CLUBE VIME <span aria-hidden="true">👑</span></h2><p>Por <strong>R$ 10</strong> você recebe:</p><ul><li>Um banner de perfil</li><li>Ganhe 500 Vicoins</li><li>Nome dourado com a coroa 👑 por 30 dias</li></ul></div><div class="club-vime-shop-checkout"><button type="button" id="clubVimeRequest">Solicitar Clube Vime · R$ 10</button><p id="clubVimeFeedback" aria-live="polite">O pagamento será conferido manualmente no painel administrativo.</p></div></section>
+        <section class="club-vime-shop-card" aria-labelledby="clubVimeShopHeading"><div class="club-vime-shop-copy"><span class="eyebrow muted">APOIE O VIMESSIAS PLAY</span><h2 id="clubVimeShopHeading">CLUBE VIME <span aria-hidden="true">👑</span></h2><p>Por <strong>R$ 10</strong> você recebe:</p><ul><li>Ganhe 500 Vicoins</li><li>Nome dourado com a coroa 👑 por 30 dias</li></ul></div><div class="club-vime-shop-checkout"><button type="button" id="clubVimeRequest">Solicitar Clube Vime · R$ 10</button><p id="clubVimeFeedback" aria-live="polite">O pagamento será conferido manualmente no painel administrativo.</p></div></section>
         <section class="shop-redemption-group" aria-labelledby="shopRedemptionHeading"><h2 id="shopRedemptionHeading">Conteúdo que deseja resgatar</h2><label class="shop-requested-title-label" for="shopRequestedTitle"><span>Informe um título para personalizar seu resgate</span><small>(opcional; será conferido pelo administrador)</small><input id="shopRequestedTitle" type="text" maxlength="150" placeholder="Digite o nome do filme ou da série"></label><div class="shop-rewards" id="shopRewards"></div></section>
-        <section class="shop-cosmetics" aria-labelledby="shopBannersHeading" style="display:none"><div class="shop-cosmetics-heading"><div><span class="eyebrow muted">PERSONALIZE SEU PERFIL</span><h2 id="shopBannersHeading">Banners de perfil</h2><p>O banner aprovado é aplicado automaticamente no topo do seu perfil.</p></div></div><div class="shop-banner-featured-grid" id="shopBannerGrid" aria-live="polite"><p class="shop-empty">Carregando banner…</p></div></section>
         <section class="shop-game-keys-section" aria-labelledby="shopGameKeysHeading"><div class="shop-cosmetics-heading"><div><span class="eyebrow muted">JOGOS PARA A COMUNIDADE</span><h2 id="shopGameKeysHeading">Keys de jogos STEAM</h2><p>Resgate uma key com Vicoins. A entrega é feita pelo administrador após a confirmação do pedido.</p></div></div><p class="shop-game-keys-feedback" id="shopGameKeysFeedback" aria-live="polite"></p><div class="shop-game-keys-grid" id="shopGameKeysList" aria-live="polite"><p class="shop-empty">Carregando jogos…</p></div></section>
       </main>
       <main class="account-library-page hidden" id="favoritos" aria-labelledby="myFavoritesHeading">
@@ -226,7 +156,7 @@
       <main class="admin-page hidden" id="admin" aria-labelledby="adminHeading">
         <header class="admin-page-intro"><span class="eyebrow muted">ÁREA PRIVADA · ADMINISTRADOR</span><h1 id="adminHeading">Painel <em>administrativo</em></h1><p>Revise os pedidos, ajuste a data e horário e aprove ou rejeite cada resgate.</p></header>
         <section class="admin-redemptions-section" aria-labelledby="adminRedemptionsHeading"><div><span class="eyebrow muted">FILA DE CONTEÚDOS</span><h2 id="adminRedemptionsHeading">Pedidos de resgate</h2><p>Os pedidos pendentes aparecem primeiro para facilitar a revisão.</p></div><div class="admin-redemptions-feedback" id="adminRedemptionsFeedback" aria-live="polite"></div><div class="admin-redemptions-list" id="adminRedemptionsList"></div><button type="button" class="admin-redemptions-more hidden" id="adminRedemptionsMore">Ver mais pedidos</button></section>
-        <section class="admin-shop-orders" aria-labelledby="adminShopOrdersHeading"><div class="admin-shop-orders-intro"><span class="eyebrow muted">RECOMPENSAS DA COMUNIDADE</span><h2 id="adminShopOrdersHeading">Pedidos da Lojinha</h2><p>Vales, banners pagos e keys de jogos aparecem juntos. Pedidos pendentes ficam primeiro.</p></div><p class="admin-vicoins-feedback" id="adminVicoinsFeedback" aria-live="polite"></p><div class="admin-vicoins-list" id="adminVicoinsList"></div></section>
+        <section class="admin-shop-orders" aria-labelledby="adminShopOrdersHeading"><div class="admin-shop-orders-intro"><span class="eyebrow muted">RECOMPENSAS DA COMUNIDADE</span><h2 id="adminShopOrdersHeading">Pedidos da Lojinha</h2><p>Vales e keys de jogos aparecem juntos. Pedidos pendentes ficam primeiro.</p></div><p class="admin-vicoins-feedback" id="adminVicoinsFeedback" aria-live="polite"></p><div class="admin-vicoins-list" id="adminVicoinsList"></div></section>
         <section class="admin-vicoins-adjustment" aria-labelledby="adminVicoinsAdjustmentHeading">
           <div><span class="eyebrow muted">GESTÃO DA COMUNIDADE</span><h2 id="adminVicoinsAdjustmentHeading">Ajustar Vicoins</h2><p>Adicione ou remova moedas do saldo de uma pessoa pelo nome de usuário da Twitch.</p></div>
           <form id="adminVicoinsAdjustmentForm" class="admin-vicoins-adjustment-form">
@@ -267,34 +197,7 @@
             <div class="admin-promotion-form-actions"><button type="submit" class="admin-promotion-save">Salvar promoção</button><button type="button" class="admin-promotion-cancel" id="adminPromotionCancelBottom">Cancelar</button></div>
           </form>
         </section>
-        <section class="admin-shop-banners" aria-labelledby="adminShopBannersHeading"><div><span class="eyebrow muted">PERSONALIZE A LOJINHA</span><h2 id="adminShopBannersHeading">Gerenciar banners de perfil</h2><p>Adicione banners de 2172 × 724 px. Todos ficam disponíveis por R$ 5 via LivePix, com liberação após aprovação.</p></div><form id="adminShopBannerForm" class="admin-shop-banner-form"><label>Nome interno do banner<input name="name" type="text" maxlength="60" placeholder="Ex.: Especial de Natal" required></label><label>Imagem PNG ou JPG (2172 × 724 px, até 4 MB)<input name="image" type="file" accept="image/png,image/jpeg" required></label><button type="submit">Adicionar banner</button></form><p class="admin-shop-banner-feedback" id="adminShopBannerFeedback" aria-live="polite"></p><div class="admin-shop-banner-list" id="adminShopBannerList"></div><button type="button" id="adminShopBannerMore" class="admin-list-more hidden">Ver mais</button><form class="admin-club-banner-grant" id="adminClubBannerGrantForm"><h3>Conceder banner manualmente</h3><label>Usuário Twitch<select name="userId" required><option value="">Selecione um usuário</option></select></label><label>Banner<select name="bannerId" required><option value="">Selecione um banner</option></select></label><button type="submit">Conceder banner</button></form></section>
         <section class="admin-game-keys" aria-labelledby="adminGameKeysHeading"><div><span class="eyebrow muted">JOGOS · STEAM</span><h2 id="adminGameKeysHeading">Gerenciar keys de jogos</h2><p>Cadastre o link da Steam, o preço e o estoque. As capas não são exibidas na lojinha.</p></div><form id="adminGameKeyForm" class="admin-game-key-form"><label>Título do jogo<input name="title" type="text" maxlength="120" placeholder="Ex.: Hades" required></label><label>Link da Steam<input name="steamUrl" type="url" maxlength="500" placeholder="https://store.steampowered.com/app/..." required></label><label>Preço em Vicoins<input name="coinCost" type="number" min="1" max="1000000" step="1" placeholder="500" required></label><label>Estoque<input name="stock" type="number" min="0" max="1000000" step="1" value="1" required></label><button type="submit">Cadastrar jogo</button></form><p class="admin-game-keys-feedback hidden" id="adminGameKeysFeedback" aria-live="polite"></p><div class="admin-game-keys-list" id="adminGameKeysAdminList"></div><button type="button" id="adminGameKeysMore" class="admin-list-more hidden">Ver mais</button></section>
-      </main>
-      <main class="community-lists-page hidden" id="listas" aria-labelledby="communityListsHeading">
-        <header class="community-lists-heading"><span class="eyebrow muted">SUA ESTANTE</span><h1 id="communityListsHeading">Listas</h1><p>Organize filmes e séries do seu jeito e compartilhe sua seleção no perfil.</p></header>
-        <section class="community-list-create-panel" id="communityListCreatePanel"><h2>Criar uma lista</h2><p>Entre com a Twitch para montar e editar suas listas.</p><form id="communityListCreateForm"><label>Nome da lista<input name="title" maxlength="80" placeholder="Ex.: Ficção científica para maratonar" required></label><label>Descrição <span>(opcional)</span><textarea name="description" maxlength="240" rows="2" placeholder="Conte um pouco sobre esta seleção…"></textarea></label><label class="community-list-create-search-label">Adicionar filmes ou séries<input id="communityListCreateSearch" type="search" minlength="2" placeholder="Busque títulos para incluir na lista…" autocomplete="off"></label><div class="community-list-search-results" id="communityListCreateSearchResults"></div><div class="community-list-create-selected" id="communityListCreateSelected"></div><button type="submit">Criar lista</button></form><p class="community-list-feedback" id="communityListFeedback" aria-live="polite"></p></section>
-        <section class="community-list-browser"><div class="community-list-section-heading"><h2 id="communityListSectionHeading">Listas da comunidade</h2><button type="button" id="communityListsBack" class="hidden">← Todas as listas</button></div><div class="community-list-grid" id="communityListsGrid" aria-live="polite"></div></section>
-      </main>
-      <main class="community-profile-page hidden" id="perfil" aria-labelledby="communityMemberName">
-        <header class="community-profile-hero" id="communityProfileHero">
-          <a class="community-profile-banner-settings hidden" id="communityProfileBannerSettings" href="#lojinha" aria-label="Abrir banners de perfil na lojinha" title="Trocar banner">⚙</a>
-          <div class="community-profile-identity"><div class="community-profile-avatar-wrap"><img id="communityMemberAvatar" alt=""><span class="community-profile-club-crown hidden" id="communityProfileClubCrown" aria-label="Membro do Clube Vime" title="Clube Vime">👑</span></div><div><span class="eyebrow muted">PERFIL DA COMUNIDADE</span><h1 id="communityMemberName">Carregando perfil…</h1><p>✦ <span id="communityMemberSince">MEMBRO DA COMUNIDADE</span></p><button type="button" id="communityFriendButton" class="community-friend-button hidden">Adicionar amizade</button></div></div>
-        </header>
-        <p class="community-member-feedback" id="communityMemberFeedback" aria-live="polite"></p>
-        <div class="community-profile-layout">
-          <div class="community-profile-main-column">
-            <section class="community-achievements community-profile-panel" aria-labelledby="communityAchievementsHeading"><div class="community-profile-panel-heading"><h2 id="communityAchievementsHeading">Minhas conquistas</h2></div><div class="community-achievement-list" id="communityAchievementList" aria-live="polite"></div></section>
-            <section class="community-member-section community-profile-panel"><div class="community-member-section-heading"><h2>Resgatados</h2><div class="community-member-carousel-controls"><button type="button" data-carousel-target="communityMemberRedemptions" data-carousel-direction="-1" aria-label="Ver resgates anteriores" disabled>‹</button><button type="button" data-carousel-target="communityMemberRedemptions" data-carousel-direction="1" aria-label="Ver mais resgates" disabled>›</button></div></div><div class="community-member-titles" id="communityMemberRedemptions"></div><button type="button" class="community-member-more hidden" data-profile-more="redemptions">Ver mais</button></section>
-            <section class="community-member-section community-profile-panel"><div class="community-member-section-heading"><h2>Favoritos</h2><div class="community-member-carousel-controls"><button type="button" data-carousel-target="communityMemberFavorites" data-carousel-direction="-1" aria-label="Ver favoritos anteriores" disabled>‹</button><button type="button" data-carousel-target="communityMemberFavorites" data-carousel-direction="1" aria-label="Ver mais favoritos" disabled>›</button></div></div><div class="community-member-titles" id="communityMemberFavorites"></div><button type="button" class="community-member-more hidden" data-profile-more="favorites">Ver mais</button></section>
-            <section class="community-member-section community-profile-panel"><div class="community-member-section-heading"><h2>Avaliados</h2><div class="community-member-carousel-controls"><button type="button" data-carousel-target="communityMemberRatings" data-carousel-direction="-1" aria-label="Ver avaliações anteriores" disabled>‹</button><button type="button" data-carousel-target="communityMemberRatings" data-carousel-direction="1" aria-label="Ver mais avaliações" disabled>›</button></div></div><div class="community-member-titles" id="communityMemberRatings"></div><button type="button" class="community-member-more hidden" data-profile-more="ratings">Ver mais</button></section>
-          </div>
-          <aside class="community-profile-side-column">
-            <section class="community-profile-panel community-profile-rewards"><a class="community-profile-wallet" id="communityMemberVicoinsLink" href="#lojinha" data-page="lojinha" aria-label="Saldo de Vicoins. Abrir lojinha"><img src="assets/vicoins-coin-optimized.png" alt=""><span><small>SEU SALDO</small><strong id="communityMemberVicoinsCount">0</strong><b>Vicoins</b></span><i aria-hidden="true">↗</i></a></section>
-            <section class="community-profile-panel community-profile-friends"><div class="community-profile-panel-heading"><h2>Amizades</h2></div><div id="communityProfileFriends" class="community-profile-friends-list" aria-live="polite"><span class="community-profile-friends-empty">Carregando amizades…</span></div></section>
-            <section class="community-profile-panel community-profile-lists"><div class="community-profile-panel-heading"><h2>Listas</h2></div><div id="communityProfileLists"><p>Este perfil ainda não tem listas públicas.</p></div></section>
-            <section class="community-profile-panel community-profile-activity"><div class="community-profile-panel-heading"><h2>Atividades recentes</h2></div><ol id="communityMemberActivity" class="community-profile-activity-list"><li class="community-profile-activity-empty">As atividades recentes aparecerão aqui.</li></ol></section>
-          </aside>
-        </div>
       </main>
     </div>
   </div>
@@ -310,38 +213,14 @@
     <p id="twitchLoginDialogMessage">Entre com sua conta Twitch para usar este recurso.</p>
     <a class="twitch-login-dialog-action" id="twitchLoginDialogAction" href="/auth/twitch/start">Conectar com a Twitch</a>
   </dialog>
-  <dialog class="emoji-game-dialog" id="emojiGameDialog" aria-labelledby="emojiGameTitle">
-    <div class="emoji-game-dialog-head"><div><span class="eyebrow muted">DESAFIO DE CINEMA E TV</span><h2 id="emojiGameTitle">Adivinhe por emojis</h2></div><button class="emoji-game-close" id="emojiGameClose" type="button" aria-label="Fechar jogo">×</button></div>
-    <div class="emoji-game-status"><span id="emojiGameProgress">Pergunta 1 de 10</span><span>Pontos: <strong id="emojiGameScore">0</strong></span></div>
-    <div class="emoji-clues" id="emojiClues" aria-label="Pistas em emoji"></div>
-    <form id="emojiGuessForm" class="emoji-guess-form" autocomplete="off">
-      <label for="emojiGuessInput">Qual é o filme ou a série?</label>
-      <div><input id="emojiGuessInput" type="text" placeholder="Digite seu palpite…" maxlength="100" required><button type="submit">Responder</button></div>
-    </form>
-    <p class="emoji-game-feedback" id="emojiGameFeedback" aria-live="polite">Acerte para avançar para a próxima pista.</p>
-    <button class="emoji-game-restart hidden" id="emojiGameRestart" type="button">Jogar novamente</button>
-  </dialog>
-  <dialog class="emoji-game-dialog troove-game-dialog" id="trooveGameDialog" aria-labelledby="trooveGameTitle">
-    <div class="emoji-game-dialog-head"><div><span class="eyebrow muted">QUIZ INCORPORADO</span><h2 id="trooveGameTitle">10 filmes para encontrar</h2></div><button class="emoji-game-close" id="trooveGameClose" type="button" aria-label="Fechar jogo">×</button></div>
-    <p class="troove-game-note">Este jogo é carregado diretamente do Mr Troove. Se não aparecer, abra o quiz pelo botão abaixo.</p>
-    <div class="troove-game-frame-wrap"><iframe id="trooveGameFrame" title="Quiz do Mr Troove: 10 filmes para encontrar" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" allowfullscreen></iframe></div>
-    <a class="troove-game-fallback" href="https://www.mrtroove.com/pt-br/quiz/48e03f" target="_blank" rel="noopener noreferrer">Abrir o quiz no Mr Troove ↗</a>
-  </dialog>
-  <dialog class="shop-more-banners-dialog" id="shopMoreBannersDialog" aria-labelledby="shopMoreBannersHeading"><div class="shop-more-banners-head"><div><span class="eyebrow muted">PERSONALIZE SEU PERFIL</span><h2 id="shopMoreBannersHeading">Confira mais banners</h2></div><button type="button" id="shopMoreBannersClose" aria-label="Fechar banners">×</button></div><p>Resgate com Vicoins ou equipe um banner que já está no seu perfil.</p><div class="shop-banner-grid" id="shopMoreBannersGrid" aria-live="polite"></div></dialog>
   <script src="club-vime.js" defer></script>
   <script src="favorites.js" defer></script>
   <script src="ratings.js" defer></script>
   <script src="recent-redemptions.js" defer></script>
-  <script src="react-week.js" defer></script>
-  <script src="community-members.js" defer></script>
-  <script src="community-lists.js" defer></script>
-  <script src="forum.js" defer></script>
+  <script src="community-rankings.js" defer></script>
   <script src="calculator.js" defer></script>
   <script src="suggestions.js" defer></script>
   <script src="randomizer.js" defer></script>
-  <script src="calendar.js" defer></script>
-  <script src="emoji-game.js" defer></script>
-  <script src="troove-game.js" defer></script>
   <script src="promotions.js" defer></script>
   <script src="twitch-auth.js" defer></script>
   <script src="user-profile.js" defer></script>
@@ -350,9 +229,7 @@
   <script src="shop-vicoins.js" defer></script>
   <script src="admin-vicoins.js" defer></script>
   <script src="admin-vicoins-adjustment.js" defer></script>
-  <script src="admin-shop-banners.js" defer></script>
   <script src="admin-game-keys.js" defer></script>
   <script src="admin-patreon.js" defer></script>
-  <script src="social.js" defer></script>
 </body>
 </html>
